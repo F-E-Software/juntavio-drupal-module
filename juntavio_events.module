@@ -1,0 +1,115 @@
+<?php
+
+/**
+ * @file
+ * Shows events from the Juntavio city API as a block and a text filter.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Url;
+use Drupal\juntavio_events\DetailBuilder;
+
+/**
+ * Implements hook_help().
+ */
+function juntavio_events_help(string $route_name, RouteMatchInterface $route_match): ?string {
+  if ('help.page.juntavio_events' !== $route_name) {
+    return NULL;
+  }
+
+  $settings = Url::fromRoute('juntavio_events.settings')->toString();
+  $output = '<h2>' . t('About') . '</h2>';
+  $output .= '<p>' . t('Juntavio Events shows the upcoming events of your <a href=":juntavio">Juntavio</a> city on any page, as a block or with the <code>[juntavio_events]</code> tag in formatted text. All API requests run on the server and are cached; the API key never reaches the browser.', [':juntavio' => 'https://juntavio.com']) . '</p>';
+  $output .= '<h2>' . t('Uses') . '</h2>';
+  $output .= '<dl>';
+  $output .= '<dt>' . t('Connecting your city') . '</dt>';
+  $output .= '<dd>' . t('Paste your API key on the <a href=":settings">settings page</a> and click <em>Test connection</em>.', [':settings' => $settings]) . '</dd>';
+  $output .= '<dt>' . t('Placing the events block') . '</dt>';
+  $output .= '<dd>' . t('Place the <em>Juntavio Events</em> block in a region or in Layout Builder, and choose the number of events, date range, categories, visitor filters and detail page options in its settings.') . '</dd>';
+  $output .= '<dt>' . t('Using the text filter') . '</dt>';
+  $output .= '<dd>' . t('Enable the <em>Juntavio Events</em> filter in a text format (after <em>Limit allowed HTML</em>), then write <code>[juntavio_events limit="9" filters="categories,date"]</code> in any text using that format.') . '</dd>';
+  $output .= '</dl>';
+  return $output;
+}
+
+/**
+ * Implements hook_theme().
+ */
+function juntavio_events_theme(): array {
+  $hooks = [
+    'juntavio_events' => [
+      'variables' => ['attributes' => [], 'content' => NULL, 'args' => []],
+    ],
+    'juntavio_events_grid' => [
+      'variables' => ['cards' => []],
+    ],
+    'juntavio_events_card' => [
+      'variables' => [
+        'event' => [],
+        'url' => '',
+        'title' => '',
+        'image' => '',
+        'category' => '',
+        'when' => '',
+        'location' => '',
+        'is_free' => FALSE,
+        'excerpt' => '',
+      ],
+    ],
+    'juntavio_events_filters' => [
+      'variables' => [
+        'action' => '',
+        'categories' => [],
+        'dates' => [],
+        'show_free' => FALSE,
+        'free' => FALSE,
+      ],
+    ],
+    'juntavio_events_detail' => [
+      'variables' => ['jv' => [], 'args' => [], 'sections' => []],
+    ],
+    // Base hook of the detail sections. Renders nothing on its own; a theme
+    // adds a section by creating
+    // juntavio-events-detail-section--NAME.html.twig.
+    'juntavio_events_detail_section' => [
+      'variables' => ['section' => '', 'jv' => [], 'args' => []],
+    ],
+  ];
+
+  foreach (array_merge(['back', 'header'], DetailBuilder::SECTIONS) as $section) {
+    $hooks['juntavio_events_detail_section__' . $section] = [
+      'variables' => ['section' => $section, 'jv' => [], 'args' => []],
+      'base hook' => 'juntavio_events_detail_section',
+      'template' => 'juntavio-events-detail-section--' . $section,
+    ];
+  }
+
+  return $hooks;
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for html.html.twig.
+ *
+ * Puts the event title into the document title on event detail pages.
+ */
+function juntavio_events_preprocess_html(array &$variables): void {
+  $event = \Drupal::service('juntavio_events.detail')->currentEvent();
+  if ($event && !empty($event['title'])) {
+    $variables['head_title']['title'] = (string) $event['title'];
+  }
+}
+
+/**
+ * Implements hook_locale_translation_projects_alter().
+ *
+ * Imports the translations shipped in translations/ (e.g. de.po), wherever
+ * the module is installed.
+ */
+function juntavio_events_locale_translation_projects_alter(array &$projects): void {
+  if (isset($projects['juntavio_events'])) {
+    $path = \Drupal::service('extension.list.module')->getPath('juntavio_events');
+    $projects['juntavio_events']['info']['interface translation server pattern'] = $path . '/translations/%language.po';
+  }
+}

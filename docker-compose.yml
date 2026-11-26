@@ -1,0 +1,51 @@
+# Local Drupal for developing the module (the wp-env counterpart).
+#
+#   npm run env:start   Drupal 11 at http://localhost:8080 (admin / password)
+#   npm run env:stop    stop the containers, keep the site
+#   npm run env:destroy remove the containers and the site
+#
+# This repository is mounted as web/modules/custom/juntavio_events, so code
+# changes show up right away. The site talks to a Juntavio running on the
+# host at http://localhost:3000 (JV_EVENTS_API_BASE_URL below).
+name: juntavio-drupal
+
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: drupal
+      MARIADB_USER: drupal
+      MARIADB_PASSWORD: drupal
+      MARIADB_ROOT_PASSWORD: drupal
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  drupal:
+    build: ./.docker
+    ports:
+      - "8080:80"
+    environment:
+      JV_EVENTS_API_BASE_URL: http://host.docker.internal:3000/api/public/v1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - .:/opt/drupal/web/modules/custom/juntavio_events
+      - sites:/opt/drupal/web/sites
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      # A static file: Apache is up without waiting for PHP or the database.
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost/robots.txt"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+volumes:
+  db:
+  sites:

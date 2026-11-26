@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * Detail section: organizer.
+ *
+ * jv.organizer has name, image, website, website_label and socials (label
+ * and url). The Juntavio API does not expose organizer phone, email or
+ * address.
+ */
+#}
+{% set org = jv.organizer %}
+{% if org.name %}
+  <section class="jv-events__section jv-events__section--organizer">
+    <{{ jv.section_tag }} class="jv-events__section-title">{{ 'Organizer'|t }}</{{ jv.section_tag }}>
+    <dl class="jv-events__facts">
+      <div class="jv-events__fact jv-events__fact--organizer">
+        <dt>{{ 'Name'|t }}</dt>
+        <dd><strong>{{ org.name }}</strong></dd>
+      </div>
+      {%- if org.website %}
+        <div class="jv-events__fact jv-events__fact--website">
+          <dt>{{ 'Website'|t }}</dt>
+          <dd><a href="{{ org.website }}" target="_blank" rel="noopener noreferrer">{{ org.website_label }}</a></dd>
+        </div>
+      {%- endif %}
+      {%- if org.socials %}
+        <div class="jv-events__fact jv-events__fact--social">
+          <dt>{{ 'Social media'|t }}</dt>
+          <dd>
+            {%- for social in org.socials -%}
+              <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.label }}</a>{{ not loop.last ? ', ' }}
+            {%- endfor -%}
+          </dd>
+        </div>
+      {%- endif %}
+    </dl>
+  </section>
+{% endif %}

@@ -1,0 +1,45 @@
+{#
+/**
+ * @file
+ * The visitor filter bar: a GET form above the grid.
+ *
+ * Available variables:
+ * - action: URL of the current page without a query string.
+ * - categories: List of categories with id, title and checked; empty when
+ *   the category filter is off.
+ * - dates: List of date presets with value, label and selected; empty when
+ *   the date filter is off.
+ * - show_free: Whether the "Free only" filter shows.
+ * - free: Whether "Free only" is checked.
+ */
+#}
+<form class="jv-events__filters" method="get" action="{{ action }}">
+  <input type="hidden" name="jv_filtered" value="1">
+  {%- if categories %}
+    <fieldset class="jv-events__filter-group">
+      <legend>{{ 'Categories'|t }}</legend>
+      <div class="jv-events__chips">
+        {%- for category in categories %}
+          <label class="jv-events__chip"><input type="checkbox" name="jv_cat[]" value="{{ category.id }}"{{ category.checked ? ' checked' }}><span>{{ category.title }}</span></label>
+        {%- endfor %}
+      </div>
+    </fieldset>
+  {%- endif %}
+  {%- if dates %}
+    <div class="jv-events__filter">
+      <label for="jv-events-date">{{ 'Date'|t }}</label>
+      <select id="jv-events-date" name="jv_date">
+        {%- for date in dates %}
+          <option value="{{ date.value }}"{{ date.selected ? ' selected' }}>{{ date.label }}</option>
+        {%- endfor %}
+      </select>
+    </div>
+  {%- endif %}
+  {%- if show_free %}
+    <label class="jv-events__chip jv-events__chip--standalone"><input type="checkbox" name="jv_free" value="1"{{ free ? ' checked' }}><span>{{ 'Free only'|t }}</span></label>
+  {%- endif %}
+  <div class="jv-events__filter-actions">
+    <button type="submit" class="jv-events__filter-submit jv-events__button">{{ 'Filter'|t }}</button>
+    <a class="jv-events__filter-reset" href="{{ action }}">{{ 'Reset'|t }}</a>
+  </div>
+</form>

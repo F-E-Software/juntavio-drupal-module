@@ -1,0 +1,5 @@
+juntavio_events.settings:
+  title: 'Juntavio Events'
+  description: 'API key, cache duration, default locale and the event detail map.'
+  route_name: juntavio_events.settings
+  parent: system.admin_config_services

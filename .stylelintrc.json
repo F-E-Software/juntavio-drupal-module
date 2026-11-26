@@ -1,0 +1,13 @@
+{
+  "extends": "stylelint-config-standard",
+  "rules": {
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      { "message": "Use BEM class names, e.g. .jv-events__card--link" }
+    ],
+    "custom-property-pattern": [
+      "^_?[a-z][a-z0-9]*(--?[a-z0-9]+)*$",
+      { "message": "Use kebab-case custom properties (a leading _ marks private tokens)" }
+    ]
+  }
+}

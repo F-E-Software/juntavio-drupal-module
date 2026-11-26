@@ -1,0 +1,499 @@
+# German translation of Juntavio Events.
+msgid ""
+msgstr ""
+"Project-Id-Version: juntavio_events\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Juntavio Events"
+msgstr "Juntavio Events"
+
+msgid "Display events from the Juntavio city API as a block and a text format filter, with cached API requests."
+msgstr "Zeigt Veranstaltungen aus der Juntavio-API Ihrer Stadt als Block und Textformat-Filter, mit zwischengespeicherten API-Anfragen."
+
+msgid "API key configured"
+msgstr "API-Schlüssel eingerichtet"
+
+msgid "No API key"
+msgstr "Kein API-Schlüssel"
+
+msgid "Add your Juntavio API key on the <a href=\":url\">settings page</a>."
+msgstr "Hinterlegen Sie Ihren Juntavio-API-Schlüssel auf der <a href=\":url\">Einstellungsseite</a>."
+
+msgid "API key, cache duration, default locale and the event detail map."
+msgstr "API-Schlüssel, Cache-Dauer, Standardsprache und die Karte der Detailseite."
+
+msgid "About"
+msgstr "Über"
+
+msgid "Juntavio Events shows the upcoming events of your <a href=\":juntavio\">Juntavio</a> city on any page, as a block or with the <code>[juntavio_events]</code> tag in formatted text. All API requests run on the server and are cached; the API key never reaches the browser."
+msgstr "Juntavio Events zeigt die kommenden Veranstaltungen Ihrer <a href=\":juntavio\">Juntavio</a>-Stadt auf jeder Seite an, als Block oder mit dem Tag <code>[juntavio_events]</code> in formatiertem Text. Alle API-Anfragen laufen auf dem Server und werden zwischengespeichert; der API-Schlüssel erreicht nie den Browser."
+
+msgid "Uses"
+msgstr "Verwendung"
+
+msgid "Connecting your city"
+msgstr "Ihre Stadt verbinden"
+
+msgid "Paste your API key on the <a href=\":settings\">settings page</a> and click <em>Test connection</em>."
+msgstr "Fügen Sie Ihren API-Schlüssel auf der <a href=\":settings\">Einstellungsseite</a> ein und klicken Sie auf <em>Verbindung testen</em>."
+
+msgid "Placing the events block"
+msgstr "Den Veranstaltungsblock platzieren"
+
+msgid "Place the <em>Juntavio Events</em> block in a region or in Layout Builder, and choose the number of events, date range, categories, visitor filters and detail page options in its settings."
+msgstr "Platzieren Sie den Block <em>Juntavio Events</em> in einer Region oder im Layout Builder und wählen Sie in seinen Einstellungen Anzahl, Zeitraum, Kategorien, Filter für Besucher und Optionen der Detailseite."
+
+msgid "Using the text filter"
+msgstr "Den Textfilter verwenden"
+
+msgid "Enable the <em>Juntavio Events</em> filter in a text format (after <em>Limit allowed HTML</em>), then write <code>[juntavio_events limit=\"9\" filters=\"categories,date\"]</code> in any text using that format."
+msgstr "Aktivieren Sie den Filter <em>Juntavio Events</em> in einem Textformat (nach <em>Erlaubte HTML-Tags begrenzen</em>) und schreiben Sie <code>[juntavio_events limit=\"9\" filters=\"categories,date\"]</code> in einen Text mit diesem Format."
+
+msgid "Administer Juntavio Events"
+msgstr "Juntavio Events verwalten"
+
+msgid "Change the API key, cache and map settings, and see error notices from the events element. The custom map embed accepts any HTML."
+msgstr "API-Schlüssel, Cache- und Karteneinstellungen ändern und Fehlerhinweise des Veranstaltungselements sehen. Die eigene Karteneinbettung akzeptiert beliebiges HTML."
+
+msgid "No API key is configured yet."
+msgstr "Es ist noch kein API-Schlüssel eingerichtet."
+
+msgid "No API base URL is configured."
+msgstr "Es ist keine API-Basis-URL eingerichtet."
+
+msgid "No API key is configured."
+msgstr "Es ist kein API-Schlüssel eingerichtet."
+
+msgid "Could not reach the Juntavio API: @message"
+msgstr "Die Juntavio-API ist nicht erreichbar: @message"
+
+msgid "The API returned a response that could not be read."
+msgstr "Die Antwort der API konnte nicht gelesen werden."
+
+msgid "The API responded with status @code."
+msgstr "Die API hat mit Status @code geantwortet."
+
+msgid "Juntavio Events could not load this event: @message"
+msgstr "Juntavio Events konnte diese Veranstaltung nicht laden: @message"
+
+msgid "@start – @end"
+msgstr "@start – @end"
+
+msgid "This event could not be found."
+msgstr "Diese Veranstaltung wurde nicht gefunden."
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Admission"
+msgstr "Eintritt"
+
+msgid "Free"
+msgstr "Kostenlos"
+
+msgid "Location"
+msgstr "Ort"
+
+msgid "Email"
+msgstr "E-Mail"
+
+msgid "Events"
+msgstr "Veranstaltungen"
+
+msgid "@date, @time"
+msgstr "@date, @time"
+
+msgid "Juntavio Events: add your API key under Configuration > Web services > Juntavio Events."
+msgstr "Juntavio Events: Hinterlegen Sie Ihren API-Schlüssel unter Konfiguration > Webdienste > Juntavio Events."
+
+msgid "Juntavio Events could not load: @message"
+msgstr "Juntavio Events konnte nicht geladen werden: @message"
+
+msgid "No matching events."
+msgstr "Keine passenden Veranstaltungen."
+
+msgid "Any date"
+msgstr "Beliebiges Datum"
+
+msgid "Today"
+msgstr "Heute"
+
+msgid "Tomorrow"
+msgstr "Morgen"
+
+msgid "This week"
+msgstr "Diese Woche"
+
+msgid "This weekend"
+msgstr "Dieses Wochenende"
+
+msgid "Next week"
+msgstr "Nächste Woche"
+
+msgid "Next weekend"
+msgstr "Nächstes Wochenende"
+
+msgid "This month"
+msgstr "Diesen Monat"
+
+msgid "API base URL"
+msgstr "API-Basis-URL"
+
+msgid "Set by <code>@setting</code> in settings.php."
+msgstr "Festgelegt durch <code>@setting</code> in der settings.php."
+
+msgid "Default: <code>@url</code>"
+msgstr "Standard: <code>@url</code>"
+
+msgid "API key"
+msgstr "API-Schlüssel"
+
+msgid "A key is saved. Leave blank to keep it, or paste a new one to replace it."
+msgstr "Ein Schlüssel ist gespeichert. Lassen Sie das Feld leer, um ihn zu behalten, oder fügen Sie einen neuen ein, um ihn zu ersetzen."
+
+msgid "Paste your Juntavio API key (jvk_…). Stored server-side; never sent to the browser."
+msgstr "Fügen Sie Ihren Juntavio-API-Schlüssel (jvk_…) ein. Er wird auf dem Server gespeichert und nie an den Browser gesendet."
+
+msgid "Cache duration (seconds)"
+msgstr "Cache-Dauer (Sekunden)"
+
+msgid "How long to reuse a fetched response. Default 720 (12 minutes). Minimum 60."
+msgstr "Wie lange eine geladene Antwort wiederverwendet wird. Standard 720 (12 Minuten), mindestens 60."
+
+msgid "Default locale"
+msgstr "Standardsprache"
+
+msgid "Language used to resolve event and category translations."
+msgstr "Sprache, in der Veranstaltungen und Kategorien angezeigt werden."
+
+msgid "Default number of events"
+msgstr "Standardanzahl an Veranstaltungen"
+
+msgid "Event detail page"
+msgstr "Detailseite der Veranstaltung"
+
+msgid "Choose how the location of an event is shown. Embedding a map loads it from a third-party provider, which usually needs consent from your visitors."
+msgstr "Legen Sie fest, wie der Ort einer Veranstaltung angezeigt wird. Eine eingebettete Karte wird von einem Drittanbieter geladen, wofür meist die Einwilligung Ihrer Besucher nötig ist."
+
+msgid "Map"
+msgstr "Karte"
+
+msgid "Load embedded maps only after the visitor clicks \"Show map\""
+msgstr "Eingebettete Karten erst laden, wenn Besucher auf \"Karte anzeigen\" klicken"
+
+msgid "Turn off only if a consent tool already blocks the map until visitors agree."
+msgstr "Nur ausschalten, wenn ein Consent-Tool die Karte bereits bis zur Einwilligung blockiert."
+
+msgid "Custom embed"
+msgstr "Eigene Einbettung"
+
+msgid "Used with \"Custom embed\". HTML for the map, with the placeholders {lat}, {lng}, {name}, {address}, {query} (venue and address) and {query_url} (URL-encoded)."
+msgstr "Für \"Eigene Einbettung\". HTML für die Karte mit den Platzhaltern {lat}, {lng}, {name}, {address}, {query} (Veranstaltungsort und Adresse) und {query_url} (URL-kodiert)."
+
+msgid "Provider name shown to visitors"
+msgstr "Anbietername, der Besuchern angezeigt wird"
+
+msgid "\"Open in maps\" link"
+msgstr "Link \"In Karten öffnen\""
+
+msgid "Custom link URL"
+msgstr "Eigene Link-URL"
+
+msgid "Placeholders: {lat}, {lng}, {name}, {address}, {query}. Values are URL-encoded."
+msgstr "Platzhalter: {lat}, {lng}, {name}, {address}, {query}. Die Werte werden URL-kodiert."
+
+msgid "Maintenance"
+msgstr "Wartung"
+
+msgid "Test connection"
+msgstr "Verbindung testen"
+
+msgid "Flush cache"
+msgstr "Cache leeren"
+
+msgid "That API key does not look like a Juntavio key (jvk_…). It was not saved."
+msgstr "Dieser API-Schlüssel sieht nicht wie ein Juntavio-Schlüssel (jvk_…) aus. Er wurde nicht gespeichert."
+
+msgid "The custom link URL must start with http:// or https://."
+msgstr "Die eigene Link-URL muss mit http:// oder https:// beginnen."
+
+msgid "@status Requests remaining this hour: @remaining."
+msgstr "@status Verbleibende Anfragen in dieser Stunde: @remaining."
+
+msgid "Cache flushed."
+msgstr "Cache geleert."
+
+msgid "Connection OK. The API reports 1 event for this key."
+msgid_plural "Connection OK. The API reports @count events for this key."
+msgstr[0] "Verbindung OK. Die API meldet 1 Veranstaltung für diesen Schlüssel."
+msgstr[1] "Verbindung OK. Die API meldet @count Veranstaltungen für diesen Schlüssel."
+
+msgid "Links only (no embedded map)"
+msgstr "Nur Links (keine eingebettete Karte)"
+
+msgid "OpenStreetMap embed"
+msgstr "OpenStreetMap einbetten"
+
+msgid "Custom embed (HTML template)"
+msgstr "Eigene Einbettung (HTML-Vorlage)"
+
+msgid "Custom URL"
+msgstr "Eigene URL"
+
+msgid "the map provider"
+msgstr "dem Kartenanbieter"
+
+msgid "The map is loaded from @provider. This sends your IP address to the provider."
+msgstr "Die Karte wird von @provider geladen. Dabei wird Ihre IP-Adresse an den Anbieter übermittelt."
+
+msgid "Show map"
+msgstr "Karte anzeigen"
+
+msgid "Map: @place"
+msgstr "Karte: @place"
+
+msgid "Juntavio"
+msgstr "Juntavio"
+
+msgid "Add your API key under Configuration > Web services > Juntavio Events first."
+msgstr "Hinterlegen Sie zuerst Ihren API-Schlüssel unter Konfiguration > Webdienste > Juntavio Events."
+
+msgid "Number of events"
+msgstr "Anzahl der Veranstaltungen"
+
+msgid "Only events in these categories"
+msgstr "Nur Veranstaltungen in diesen Kategorien"
+
+msgid "Categories"
+msgstr "Kategorien"
+
+msgid "Category ids"
+msgstr "Kategorie-IDs"
+
+msgid "Comma-separated. The category list could not be loaded from the API."
+msgstr "Durch Kommas getrennt. Die Kategorieliste konnte nicht von der API geladen werden."
+
+msgid "Date range"
+msgstr "Zeitraum"
+
+msgid "Specific date"
+msgstr "Bestimmtes Datum"
+
+msgid "Free events only"
+msgstr "Nur kostenlose Veranstaltungen"
+
+msgid "Sort order"
+msgstr "Sortierung"
+
+msgid "Soonest first"
+msgstr "Nächste zuerst"
+
+msgid "Newest first"
+msgstr "Zuletzt hinzugefügt zuerst"
+
+msgid "Locale"
+msgstr "Sprache"
+
+msgid "Site default"
+msgstr "Website-Standard"
+
+msgid "Display"
+msgstr "Darstellung"
+
+msgid "Maximum columns"
+msgstr "Maximale Spaltenanzahl"
+
+msgid "Fewer columns show on narrow screens."
+msgstr "Auf schmalen Bildschirmen werden weniger Spalten angezeigt."
+
+msgid "Show images"
+msgstr "Bilder anzeigen"
+
+msgid "Excerpt length"
+msgstr "Länge des Auszugs"
+
+msgid "Characters of the description to show. 0 shows none."
+msgstr "Anzahl der angezeigten Zeichen der Beschreibung. 0 zeigt keine."
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Cards"
+msgstr "Karten"
+
+msgid "Plain (no card boxes)"
+msgstr "Schlicht (ohne Kartenrahmen)"
+
+msgid "Accent colour"
+msgstr "Akzentfarbe"
+
+msgid "Hex colour for badges, chips and buttons. Empty uses the theme colour."
+msgstr "Hex-Farbe für Badges, Chips und Buttons. Leer verwendet die Farbe des Themes."
+
+msgid "Extra CSS classes"
+msgstr "Zusätzliche CSS-Klassen"
+
+msgid "Visitor filters"
+msgstr "Filter für Besucher"
+
+msgid "Free only"
+msgstr "Nur kostenlose"
+
+msgid "Let visitors narrow the list above the grid."
+msgstr "Besucher können die Liste über dem Raster selbst eingrenzen."
+
+msgid "Detail page"
+msgstr "Detailseite"
+
+msgid "Link cards to the event detail view"
+msgstr "Karten mit der Detailansicht verlinken"
+
+msgid "Open details on another page"
+msgstr "Details auf einer anderen Seite öffnen"
+
+msgid "A page with its own events element, e.g. /event. Empty opens details in place."
+msgstr "Eine Seite mit eigenem Veranstaltungselement, z. B. /event. Leer öffnet die Details an Ort und Stelle."
+
+msgid "Back link target"
+msgstr "Ziel des Zurück-Links"
+
+msgid "Where the breadcrumb or back link points. Empty uses this page."
+msgstr "Wohin die Brotkrümelnavigation oder der Zurück-Link führt. Leer verwendet diese Seite."
+
+msgid "Detail style"
+msgstr "Stil der Detailseite"
+
+msgid "Page (no box)"
+msgstr "Seite (ohne Rahmen)"
+
+msgid "Card"
+msgstr "Karte"
+
+msgid "Title heading level"
+msgstr "Überschriftenebene des Titels"
+
+msgid "H2"
+msgstr "H2"
+
+msgid "H1 (when the detail view is the main content)"
+msgstr "H1 (wenn die Detailansicht der Hauptinhalt ist)"
+
+msgid "Back navigation"
+msgstr "Zurück-Navigation"
+
+msgid "Breadcrumb"
+msgstr "Brotkrümelnavigation"
+
+msgid "Back link"
+msgstr "Zurück-Link"
+
+msgid "None"
+msgstr "Keine"
+
+msgid "Sections"
+msgstr "Abschnitte"
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "Facts"
+msgstr "Eckdaten"
+
+msgid "Organizer"
+msgstr "Veranstalter"
+
+msgid "Buttons and sharing"
+msgstr "Buttons und Teilen"
+
+msgid "Caching"
+msgstr "Zwischenspeicher"
+
+msgid "0 uses the site setting (@ttl seconds). Minimum 60."
+msgstr "0 verwendet die Website-Einstellung (@ttl Sekunden). Mindestens 60."
+
+msgid "Enter the accent colour as a hex value, e.g. #e11d48."
+msgstr "Geben Sie die Akzentfarbe als Hex-Wert ein, z. B. #e11d48."
+
+msgid "Enter a path starting with / or an http(s) URL."
+msgstr "Geben Sie einen Pfad, der mit / beginnt, oder eine http(s)-URL ein."
+
+msgid "Replaces [juntavio_events] tags with a list of Juntavio events. Place it after \"Limit allowed HTML\"."
+msgstr "Ersetzt [juntavio_events]-Tags durch eine Liste von Juntavio-Veranstaltungen. Nach \"Erlaubte HTML-Tags begrenzen\" platzieren."
+
+msgid "Show Juntavio events with <code>[juntavio_events]</code>, e.g. <code>[juntavio_events limit=\"9\" filters=\"categories,date\"]</code>."
+msgstr "Juntavio-Veranstaltungen mit <code>[juntavio_events]</code> anzeigen, z. B. <code>[juntavio_events limit=\"9\" filters=\"categories,date\"]</code>."
+
+msgid "<p>Show Juntavio events with <code>[juntavio_events]</code>. Attributes: limit, categories, date, customdate, free, sort, locale, columns, image, excerpt, detail, cache, detailurl, filters, listurl, detailstyle, detailheading, detailback, detailsections, variant, accent and class. Example: <code>[juntavio_events limit=\"9\" date=\"this_weekend\" filters=\"categories,date\"]</code></p>"
+msgstr "<p>Juntavio-Veranstaltungen mit <code>[juntavio_events]</code> anzeigen. Attribute: limit, categories, date, customdate, free, sort, locale, columns, image, excerpt, detail, cache, detailurl, filters, listurl, detailstyle, detailheading, detailback, detailsections, variant, accent und class. Beispiel: <code>[juntavio_events limit=\"9\" date=\"this_weekend\" filters=\"categories,date\"]</code></p>"
+
+msgid "English"
+msgstr "Englisch"
+
+msgid "Deutsch"
+msgstr "Deutsch"
+
+msgid "Nederlands"
+msgstr "Niederländisch"
+
+msgid "Visit event page"
+msgstr "Zur Veranstaltungsseite"
+
+msgid "Add to calendar"
+msgstr "Zum Kalender hinzufügen"
+
+msgid "Share"
+msgstr "Teilen"
+
+msgid "Share:"
+msgstr "Teilen:"
+
+msgid "Link copied"
+msgstr "Link kopiert"
+
+msgid "Copy link"
+msgstr "Link kopieren"
+
+msgid "← Back to events"
+msgstr "← Zurück zu den Veranstaltungen"
+
+msgid "Venue"
+msgstr "Veranstaltungsort"
+
+msgid "Directions"
+msgstr "Anfahrt"
+
+msgid "Open in maps"
+msgstr "In Karten öffnen"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Website"
+msgstr "Website"
+
+msgid "Social media"
+msgstr "Soziale Medien"
+
+msgid "Filter"
+msgstr "Filtern"
+
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+# Date formats and their labels (config translations, see config/install).
+msgctxt "PHP date format"
+msgid "j F Y"
+msgstr "j. F Y"
+
+msgid "Juntavio Events date"
+msgstr "Juntavio Events Datum"
+
+msgid "Juntavio Events time"
+msgstr "Juntavio Events Uhrzeit"

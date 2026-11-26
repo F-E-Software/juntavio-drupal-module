@@ -1,0 +1,14 @@
+events:
+  version: VERSION
+  css:
+    component:
+      css/events.css: {}
+
+detail:
+  version: VERSION
+  js:
+    js/detail.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once
+    - juntavio_events/events

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<ruleset name="Juntavio Events">
+	<description>Coding standards for the Juntavio Events Drupal module.</description>
+
+	<!-- What to scan. -->
+	<file>.</file>
+	<exclude-pattern>/vendor/</exclude-pattern>
+	<exclude-pattern>/node_modules/</exclude-pattern>
+
+	<!-- Drupal file types, show progress and sniff codes, colourised. -->
+	<arg name="extensions" value="php,module,inc,install,theme,yml"/>
+	<arg name="basepath" value="."/>
+	<arg name="parallel" value="8"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- Drupal coding standard and best practices (drupal/coder). -->
+	<rule ref="Drupal">
+		<!-- Not packaged by drupal.org: the release workflow checks this version against the tag. -->
+		<exclude name="Drupal.InfoFiles.AutoAddedKeys.Version"/>
+	</rule>
+	<rule ref="DrupalPractice"/>
+
+	<!-- ApiException messages are shown to administrators as they are. -->
+	<rule ref="DrupalPractice.General.ExceptionT.ExceptionT">
+		<exclude-pattern>src/ApiClient\.php</exclude-pattern>
+	</rule>
+</ruleset>

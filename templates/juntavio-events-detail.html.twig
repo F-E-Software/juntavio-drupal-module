@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * The event detail view.
+ *
+ * Each part is rendered by its own template,
+ * juntavio-events-detail-section--NAME.html.twig (back, header,
+ * description, facts, location, organizer, actions). To change one part,
+ * override only that template.
+ *
+ * Available variables:
+ * - jv: The view model (see DetailBuilder::view()).
+ * - args: Display arguments of the block or filter tag.
+ * - sections: The rendered sections, keyed by name, in display order.
+ */
+#}
+<article class="jv-events__detail jv-events__detail--{{ jv.style|clean_class }}">
+  {{- sections -}}
+</article>

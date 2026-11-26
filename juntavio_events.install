@@ -1,0 +1,45 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for Juntavio Events.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Url;
+use Drupal\juntavio_events\Settings;
+
+/**
+ * Implements hook_requirements().
+ */
+function juntavio_events_requirements(string $phase): array {
+  if ('runtime' !== $phase) {
+    return [];
+  }
+
+  /** @var \Drupal\juntavio_events\Settings $settings */
+  $settings = \Drupal::service('juntavio_events.settings');
+  $configured = $settings->isConfigured();
+
+  return [
+    'juntavio_events' => [
+      'title' => t('Juntavio Events'),
+      'value' => $configured ? t('API key configured') : t('No API key'),
+      'description' => $configured ? '' : t('Add your Juntavio API key on the <a href=":url">settings page</a>.', [
+        ':url' => Url::fromRoute('juntavio_events.settings')->toString(),
+      ]),
+      'severity' => $configured ? REQUIREMENT_OK : REQUIREMENT_WARNING,
+    ],
+  ];
+}
+
+/**
+ * Implements hook_uninstall().
+ *
+ * Drupal removes the module's configuration and its cache bin on its own;
+ * the API key lives in State and is deleted here.
+ */
+function juntavio_events_uninstall(): void {
+  \Drupal::state()->delete(Settings::STATE_API_KEY);
+}

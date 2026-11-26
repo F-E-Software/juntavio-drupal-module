@@ -1,0 +1,36 @@
+{
+	"name": "juntavio-events-drupal",
+	"version": "0.1.0",
+	"description": "Display events from the Juntavio city API as a Drupal block and text format filter.",
+	"author": "Fabian Kleine",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Fabian-Kleine/juntavio-drupal-module.git"
+	},
+	"scripts": {
+		"lint:js": "eslint js scripts eslint.config.mjs",
+		"lint:css": "stylelint \"css/**/*.css\"",
+		"format:css": "stylelint \"css/**/*.css\" --fix",
+		"module-zip": "git archive --format=zip --prefix=juntavio_events/ -o juntavio_events.zip HEAD",
+		"env:start": "docker compose up -d --build --wait && docker compose exec drupal sh web/modules/custom/juntavio_events/.docker/install.sh",
+		"env:stop": "docker compose stop",
+		"env:destroy": "docker compose down -v",
+		"env:logs": "docker compose logs -f drupal",
+		"drush": "docker compose exec -u www-data -e HOME=/tmp drupal drush",
+		"composer": "docker compose exec -w /opt/drupal/web/modules/custom/juntavio_events drupal composer",
+		"lint:php": "npm run composer -- lint:php",
+		"lint:php:fix": "npm run composer -- lint:php:fix",
+		"demo:seed": "npm run drush -- php:script web/modules/custom/juntavio_events/demo/demo-site.php",
+		"i18n:pot": "node scripts/make-pot.mjs",
+		"i18n:check": "node scripts/make-pot.mjs --check"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"eslint": "^10.15.0",
+		"globals": "^16.5.0",
+		"stylelint": "^16.25.0",
+		"stylelint-config-standard": "^39.0.0"
+	}
+}

@@ -1,0 +1,51 @@
+{#
+/**
+ * @file
+ * One event card. The whole card is a link when the detail view is enabled.
+ *
+ * Available variables:
+ * - event: The raw event from the API.
+ * - url: Link to the detail view, or empty.
+ * - title: Event title.
+ * - image: Image URL, or empty when images are off or missing.
+ * - category: Category name, or empty.
+ * - when: Formatted start date and time.
+ * - location: Venue name.
+ * - is_free: Whether admission is free.
+ * - excerpt: Description excerpt, or empty.
+ */
+#}
+{% if url %}
+<a class="jv-events__card jv-events__card--link" href="{{ url }}">
+{% else %}
+<article class="jv-events__card">
+{% endif %}
+  {%- if image %}
+    <div class="jv-events__media"><img src="{{ image }}" alt="{{ title }}" loading="lazy"></div>
+  {%- endif %}
+  <div class="jv-events__body">
+    {%- if category %}
+      <span class="jv-events__category">{{ category }}</span>
+    {%- endif %}
+    {%- if when %}
+      <p class="jv-events__date">{{ when }}</p>
+    {%- endif %}
+    {%- if title %}
+      <h3 class="jv-events__title">{{ title }}</h3>
+    {%- endif %}
+    {%- if location or is_free %}
+      <p class="jv-events__meta">
+        {%- if location %}<span class="jv-events__location">{{ location }}</span>{% endif %}
+        {%- if location and is_free %} {% endif %}
+        {%- if is_free %}<span class="jv-events__badge">{{ 'Free'|t }}</span>{% endif -%}
+      </p>
+    {%- endif %}
+    {%- if excerpt %}
+      <p class="jv-events__excerpt">{{ excerpt }}</p>
+    {%- endif %}
+  </div>
+{% if url %}
+</a>
+{% else %}
+</article>
+{% endif %}

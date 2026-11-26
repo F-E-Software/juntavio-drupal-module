@@ -1,0 +1,15 @@
+{#
+/**
+ * @file
+ * Detail section: title, with an optional accent mark.
+ *
+ * The mark is hidden unless a site sets --jv-detail-mark: block. Style it with
+ * --jv-detail-mark-* tokens and give it a shape (e.g. a wave) with
+ * --jv-detail-mark-mask (a CSS mask image).
+ */
+#}
+{% set tag = jv.heading_tag == 'h1' ? 'h1' : 'h2' %}
+<header class="jv-events__header">
+  <{{ tag }} class="jv-events__title">{{ jv.title }}</{{ tag }}>
+  <span class="jv-events__mark" aria-hidden="true"></span>
+</header>

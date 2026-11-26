@@ -1,0 +1,117 @@
+juntavio_events.settings:
+  type: config_object
+  label: 'Juntavio Events settings'
+  mapping:
+    base_url:
+      type: uri
+      label: 'API base URL'
+    cache_ttl:
+      type: integer
+      label: 'Cache duration in seconds'
+    locale:
+      type: string
+      label: 'Default locale'
+    limit:
+      type: integer
+      label: 'Default number of events'
+    map_mode:
+      type: string
+      label: 'Map mode'
+    map_link:
+      type: string
+      label: '"Open in maps" link provider'
+    map_link_custom:
+      type: string
+      label: 'Custom map link URL template'
+    map_embed_custom:
+      type: text
+      label: 'Custom map embed HTML template'
+    map_provider_name:
+      type: label
+      label: 'Map provider name shown to visitors'
+    map_consent:
+      type: boolean
+      label: 'Load embedded maps only after consent'
+
+block.settings.juntavio_events_block:
+  type: block_settings
+  label: 'Juntavio Events block'
+  mapping:
+    limit:
+      type: integer
+      label: 'Number of events'
+    filter_by_category:
+      type: boolean
+      label: 'Filter by category'
+    categories:
+      type: sequence
+      label: 'Category ids'
+      sequence:
+        type: integer
+        label: 'Category id'
+    date:
+      type: string
+      label: 'Date range'
+    custom_date:
+      type: string
+      label: 'Specific date'
+    free:
+      type: boolean
+      label: 'Free events only'
+    sort:
+      type: string
+      label: 'Sort order'
+    locale:
+      type: string
+      label: 'Locale'
+    excerpt:
+      type: integer
+      label: 'Excerpt length'
+    show_image:
+      type: boolean
+      label: 'Show images'
+    columns:
+      type: integer
+      label: 'Columns'
+    enable_detail:
+      type: boolean
+      label: 'Link to the detail view'
+    user_filters:
+      type: sequence
+      label: 'Visitor filters'
+      sequence:
+        type: string
+        label: 'Filter'
+    variant:
+      type: string
+      label: 'Style'
+    accent:
+      type: string
+      label: 'Accent colour'
+    classes:
+      type: string
+      label: 'Extra CSS classes'
+    cache_ttl:
+      type: integer
+      label: 'Cache duration override'
+    detail_url:
+      type: string
+      label: 'Detail page URL'
+    list_url:
+      type: string
+      label: 'Listing page URL'
+    detail_style:
+      type: string
+      label: 'Detail style'
+    detail_heading:
+      type: string
+      label: 'Detail heading level'
+    detail_back:
+      type: string
+      label: 'Detail back navigation'
+    detail_sections:
+      type: sequence
+      label: 'Detail sections'
+      sequence:
+        type: string
+        label: 'Section'

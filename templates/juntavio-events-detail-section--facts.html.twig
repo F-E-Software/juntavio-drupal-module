@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * Detail section: facts table (date, category, admission, ...).
+ *
+ * Rows come from jv.facts; add your own with
+ * hook_juntavio_events_detail_facts_alter().
+ */
+#}
+{% if jv.facts %}
+  <section class="jv-events__section jv-events__section--facts">
+    <dl class="jv-events__facts">
+      {%- for row in jv.facts %}
+        <div class="jv-events__fact jv-events__fact--{{ row.key|clean_class }}">
+          <dt>{{ row.label }}</dt>
+          <dd>{{ row.value }}</dd>
+        </div>
+      {%- endfor %}
+    </dl>
+  </section>
+{% endif %}

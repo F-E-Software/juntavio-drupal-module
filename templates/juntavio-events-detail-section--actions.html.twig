@@ -1,0 +1,29 @@
+{#
+/**
+ * @file
+ * Detail section: event website, calendar file and share links.
+ *
+ * "Copy link" and the native "Share" button need js/detail.js; the native
+ * button stays hidden on devices without the Web Share API.
+ */
+#}
+<section class="jv-events__section jv-events__section--actions">
+  <div class="jv-events__actions">
+    {%- if jv.external %}
+      <a class="jv-events__button jv-events__external" href="{{ jv.external }}" target="_blank" rel="noopener noreferrer">{{ 'Visit event page'|t }}</a>
+    {%- endif %}
+    {%- if jv.ics_url %}
+      <a class="jv-events__button jv-events__button--secondary" href="{{ jv.ics_url }}" rel="nofollow" download>{{ 'Add to calendar'|t }}</a>
+    {%- endif %}
+    <button type="button" class="jv-events__button jv-events__button--secondary" data-jv-share data-title="{{ jv.title }}" data-url="{{ jv.page_url }}" hidden>{{ 'Share'|t }}</button>
+  </div>
+  {%- if jv.share %}
+    <p class="jv-events__share">
+      <span class="jv-events__share-label">{{ 'Share:'|t }}</span>
+      {% for link in jv.share %}
+        <a class="jv-events__share-link jv-events__share-link--{{ link.key|clean_class }}" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+      {% endfor %}
+      <button type="button" class="jv-events__share-link jv-events__copy" data-jv-copy="{{ jv.page_url }}" data-done="{{ 'Link copied'|t }}" hidden>{{ 'Copy link'|t }}</button>
+    </p>
+  {%- endif %}
+</section>

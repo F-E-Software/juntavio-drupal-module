@@ -1,0 +1,4 @@
+administer juntavio events:
+  title: 'Administer Juntavio Events'
+  description: 'Change the API key, cache and map settings, and see error notices from the events element. The custom map embed accepts any HTML.'
+  restrict access: true

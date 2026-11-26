@@ -1,0 +1,11 @@
+name: Juntavio Events
+type: module
+description: 'Display events from the Juntavio city API as a block and a text format filter, with cached API requests.'
+package: Juntavio
+core_version_requirement: ^10.3 || ^11
+php: 8.1
+version: 0.1.0
+configure: juntavio_events.settings
+dependencies:
+  - drupal:filter
+'interface translation project': juntavio_events

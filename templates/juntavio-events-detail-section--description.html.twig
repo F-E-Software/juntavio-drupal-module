@@ -1,0 +1,27 @@
+{#
+/**
+ * @file
+ * Detail section: lead paragraph, image and description.
+ *
+ * jv.lead_html and jv.body_html are already XSS-filtered.
+ */
+#}
+{% if jv.lead_html or jv.body_html or jv.image %}
+  <section class="jv-events__section jv-events__section--description">
+    {%- if jv.lead_html %}
+      <p class="jv-events__lead">{{ jv.lead_html }}</p>
+    {%- endif %}
+    {%- if jv.image or jv.body_html %}
+      <div class="jv-events__content{{ jv.image ? ' has-media' }}">
+        {%- if jv.image %}
+          <figure class="jv-events__detail-media">
+            <img src="{{ jv.image }}" alt="{{ jv.title }}">
+          </figure>
+        {%- endif %}
+        {%- if jv.body_html %}
+          <div class="jv-events__description">{{ jv.body_html }}</div>
+        {%- endif %}
+      </div>
+    {%- endif %}
+  </section>
+{% endif %}

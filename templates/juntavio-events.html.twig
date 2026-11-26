@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Wrapper of the events element (block and [juntavio_events] filter tag).
+ *
+ * Available variables:
+ * - attributes: Wrapper attributes: the jv-events class, the plain style
+ *   class, extra classes and the --jv-columns and --jv-accent tokens.
+ * - content: The filter bar and grid, an empty state, an admin-only notice,
+ *   or the event detail view.
+ * - args: Display arguments of the block or filter tag.
+ */
+#}
+<div{{ attributes }}>
+  {{- content -}}
+</div>

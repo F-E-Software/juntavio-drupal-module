@@ -1,0 +1,22 @@
+{
+	"name": "fabian-kleine/juntavio_events",
+	"description": "Display events from the Juntavio city API as a Drupal block and text format filter.",
+	"type": "drupal-module",
+	"license": "GPL-2.0-or-later",
+	"homepage": "https://github.com/Fabian-Kleine/juntavio-drupal-module",
+	"require": {
+		"php": ">=8.1"
+	},
+	"require-dev": {
+		"drupal/coder": "^8.3.24"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	},
+	"scripts": {
+		"lint:php": "phpcs",
+		"lint:php:fix": "phpcbf"
+	}
+}

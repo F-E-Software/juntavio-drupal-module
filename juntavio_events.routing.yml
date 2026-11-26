@@ -1,0 +1,15 @@
+juntavio_events.settings:
+  path: '/admin/config/services/juntavio-events'
+  defaults:
+    _form: '\Drupal\juntavio_events\Form\SettingsForm'
+    _title: 'Juntavio Events'
+  requirements:
+    _permission: 'administer juntavio events'
+
+juntavio_events.ics:
+  path: '/juntavio-events/event/{id}/calendar.ics'
+  defaults:
+    _controller: '\Drupal\juntavio_events\Controller\IcsController::download'
+  requirements:
+    _permission: 'access content'
+    id: '[A-Za-z0-9_-]{1,64}'

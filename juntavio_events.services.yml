@@ -1,0 +1,37 @@
+services:
+  cache.juntavio_events:
+    class: Drupal\Core\Cache\CacheBackendInterface
+    tags:
+      - { name: cache.bin }
+    factory: ['@cache_factory', 'get']
+    arguments: [juntavio_events]
+
+  juntavio_events.settings:
+    class: Drupal\juntavio_events\Settings
+    arguments: ['@config.factory', '@state', '@settings']
+
+  juntavio_events.client:
+    class: Drupal\juntavio_events\ApiClient
+    arguments: ['@http_client', '@juntavio_events.settings', '@extension.list.module', '@request_stack']
+
+  juntavio_events.cache:
+    class: Drupal\juntavio_events\EventsCache
+    arguments: ['@cache.juntavio_events', '@juntavio_events.client', '@juntavio_events.settings', '@datetime.time', '@cache_tags.invalidator']
+
+  juntavio_events.map:
+    class: Drupal\juntavio_events\MapHelper
+    arguments: ['@juntavio_events.settings', '@module_handler']
+
+  juntavio_events.renderer:
+    class: Drupal\juntavio_events\EventsRenderer
+    arguments: ['@juntavio_events.settings', '@juntavio_events.cache', '@date.formatter', '@current_user', '@request_stack', '@juntavio_events.detail']
+
+  juntavio_events.detail:
+    class: Drupal\juntavio_events\DetailBuilder
+    arguments: ['@juntavio_events.settings', '@juntavio_events.cache', '@date.formatter', '@current_user', '@request_stack', '@juntavio_events.map', '@module_handler', '@title_resolver', '@current_route_match', '@path.validator', '@entity_type.manager', '@theme.manager']
+
+  juntavio_events.response_subscriber:
+    class: Drupal\juntavio_events\EventSubscriber\ResponseSubscriber
+    arguments: ['@juntavio_events.detail', '@datetime.time']
+    tags:
+      - { name: event_subscriber }

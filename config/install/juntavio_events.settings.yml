@@ -1,0 +1,10 @@
+base_url: 'https://juntavio.com/api/public/v1'
+cache_ttl: 720
+locale: en
+limit: 20
+map_mode: links
+map_link: osm
+map_link_custom: ''
+map_embed_custom: ''
+map_provider_name: ''
+map_consent: true

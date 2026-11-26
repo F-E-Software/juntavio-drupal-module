@@ -1,0 +1,34 @@
+{#
+/**
+ * @file
+ * Detail section: location with optional map.
+ *
+ * jv.location has name, address, line, lat, lng, map_url (the "Open in maps"
+ * link) and map_html (the embed, already safe; empty in "Links only" mode).
+ * The map is configured on the module's settings page.
+ */
+#}
+{% set location = jv.location %}
+{% if location.line or location.map_html %}
+  <section class="jv-events__section jv-events__section--location">
+    <{{ jv.section_tag }} class="jv-events__section-title">{{ 'Location'|t }}</{{ jv.section_tag }}>
+    {{ location.map_html }}
+    <dl class="jv-events__facts">
+      {%- if location.line %}
+        <div class="jv-events__fact jv-events__fact--venue">
+          <dt>{{ 'Venue'|t }}</dt>
+          <dd>
+            {%- if location.name %}<strong>{{ location.name }}</strong><br>{% endif -%}
+            {{ location.address }}
+          </dd>
+        </div>
+      {%- endif %}
+      {%- if location.map_url %}
+        <div class="jv-events__fact jv-events__fact--directions">
+          <dt>{{ 'Directions'|t }}</dt>
+          <dd><a class="jv-events__map-link" href="{{ location.map_url }}" target="_blank" rel="noopener noreferrer">{{ 'Open in maps'|t }}</a></dd>
+        </div>
+      {%- endif %}
+    </dl>
+  </section>
+{% endif %}
