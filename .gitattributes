@@ -8,7 +8,7 @@
 /.github export-ignore
 /.gitignore export-ignore
 /.stylelintrc.json export-ignore
-/PLAN.md export-ignore
+/CLAUDE.md export-ignore
 /composer.lock export-ignore
 /demo export-ignore
 /docker-compose.yml export-ignore
