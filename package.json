@@ -23,6 +23,7 @@
 		"lint:php": "npm run composer -- lint:php",
 		"lint:php:fix": "npm run composer -- lint:php:fix",
 		"demo:seed": "npm run drush -- php:script web/modules/custom/juntavio_events/demo/demo-site.php",
+		"docs:setup": "npm run drush -- php:script web/modules/custom/juntavio_events/demo/docs-site.php && npm run drush -- locale:check && npm run drush -- locale:update",
 		"i18n:pot": "node scripts/make-pot.mjs",
 		"i18n:check": "node scripts/make-pot.mjs --check"
 	},

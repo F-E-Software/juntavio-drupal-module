@@ -48,6 +48,7 @@ templates/                             Twig: wrapper, grid, card, filters, detai
 css/events.css, js/detail.js           front-end styles and the detail page behavior
 translations/                          .pot and de.po (imported by locale)
 demo/demo-site.php                     dev-only demo pages (npm run demo:seed)
+demo/docs-site.php                     dev-only setup for the Juntavio docs screenshots (npm run docs:setup)
 scripts/make-pot.mjs                   string extraction and translation check
 .docker/, docker-compose.yml           local Drupal 11 + MariaDB
 .claude/skills/adapt-juntavio-style/   skill for matching the element to a site's design
@@ -67,6 +68,7 @@ You need Node.js and Docker; PHP and Composer run inside the container.
 | `npm run lint:js` / `npm run lint:css` | ESLint and Stylelint |
 | `npm run i18n:pot` / `npm run i18n:check` | Regenerate the `.pot`; check it is current and `.po` files are complete |
 | `npm run demo:seed` | Demo pages `/home`, `/events`, `/event`, `/block-demo` |
+| `npm run docs:setup` | Prepares the site for the Juntavio docs screenshots (`pnpm docs:screenshots drupal/...` in the monorepo); replaces the key, settings and themes |
 | `npm run module-zip` | `juntavio_events.zip` from the last commit (dev files are `export-ignore`) |
 
 Run `npm run lint:php`, `npm run lint:js`, `npm run lint:css` and
