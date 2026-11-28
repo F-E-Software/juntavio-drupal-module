@@ -1,6 +1,6 @@
 # Juntavio Events for Drupal
 
-[![Build module](https://github.com/Fabian-Kleine/juntavio-drupal-module/actions/workflows/release.yml/badge.svg)](https://github.com/Fabian-Kleine/juntavio-drupal-module/actions/workflows/release.yml)
+[![Build module](https://github.com/F-E-Software/juntavio-drupal-module/actions/workflows/release.yml/badge.svg)](https://github.com/F-E-Software/juntavio-drupal-module/actions/workflows/release.yml)
 ![Drupal 10.3+ / 11](https://img.shields.io/badge/Drupal-10.3%2B%20%7C%2011-0678be)
 ![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777bb4)
 ![License GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)
@@ -8,7 +8,7 @@
 Show the upcoming events of your [Juntavio](https://juntavio.com) city on any
 Drupal page, as a block or with the `[juntavio_events]` tag in formatted text.
 This is the Drupal counterpart of the
-[WordPress plugin](https://github.com/Fabian-Kleine/juntavio-wordpress-plugin),
+[WordPress plugin](https://github.com/F-E-Software/juntavio-wordpress-plugin),
 with the same features and options.
 
 - Responsive event grid with dates, locations, category pills and a "Free" badge
@@ -42,9 +42,10 @@ with the same features and options.
 ### 1. Get the module zip
 
 Download `juntavio_events.zip` from the
-[latest release](https://github.com/Fabian-Kleine/juntavio-drupal-module/releases/latest).
+[latest release](https://github.com/F-E-Software/juntavio-drupal-module/releases/latest).
 
-No release yet? Every build on `main` also produces the zip: open the latest
+Need changes that are not released yet? Every build on `main` also produces
+the zip: open the latest
 successful run of the "Build module" workflow, download the `juntavio_events`
 artifact and unzip it once. Inside is `juntavio_events.zip`.
 
@@ -289,8 +290,9 @@ ESLint, Stylelint and the translation check, installs the module on a fresh
 Drupal 11 in Docker, and zips it on every push and pull request. To publish a
 release:
 
-1. Bump the version in `juntavio_events.info.yml` and `package.json`.
-2. Commit, then push a tag: `git tag v0.2.0 && git push origin v0.2.0`.
+1. Bump the version in `juntavio_events.info.yml` and `package.json`, and
+   add the changes to [`CHANGELOG.md`](CHANGELOG.md).
+2. Commit, then push a tag: `git tag v1.1.0 && git push origin v1.1.0`.
 3. The workflow checks that both versions match the tag and creates a GitHub
    release with `juntavio_events.zip` attached.
 

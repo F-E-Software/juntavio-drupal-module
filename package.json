@@ -1,13 +1,13 @@
 {
 	"name": "juntavio-events-drupal",
-	"version": "0.1.0",
+	"version": "1.0.0",
 	"description": "Display events from the Juntavio city API as a Drupal block and text format filter.",
 	"author": "Fabian Kleine",
 	"license": "GPL-2.0-or-later",
 	"private": true,
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/Fabian-Kleine/juntavio-drupal-module.git"
+		"url": "git+https://github.com/F-E-Software/juntavio-drupal-module.git"
 	},
 	"scripts": {
 		"lint:js": "eslint js scripts eslint.config.mjs",

@@ -14,7 +14,7 @@ renderer. It also renders an optional event detail view (`?jv_event=<id>`)
 with a map, calendar file, share links and schema.org data.
 
 It is the Drupal counterpart of the
-[WordPress plugin](https://github.com/Fabian-Kleine/juntavio-wordpress-plugin),
+[WordPress plugin](https://github.com/F-E-Software/juntavio-wordpress-plugin),
 with the same options, markup, CSS classes and `--jv-*` tokens. When a
 feature, option, string or CSS rule changes here, the WordPress plugin usually
 needs the same change (and vice versa). `css/events.css` is a port of the
@@ -140,9 +140,10 @@ aggregated, so run `npm run drush -- cr` after changing them.
 
 ## Releasing
 
-Bump the version in `juntavio_events.info.yml` and `package.json`, then push a
-`v*` tag. The workflow in `.github/workflows/release.yml` checks both match
-the tag and publishes `juntavio_events.zip` as a GitHub release.
+Bump the version in `juntavio_events.info.yml` and `package.json`, add the
+changes to `CHANGELOG.md`, then push a `v*` tag. The workflow in
+`.github/workflows/release.yml` checks both match the tag and publishes
+`juntavio_events.zip` as a GitHub release.
 
 ## Writing style
 
