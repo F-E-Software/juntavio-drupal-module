@@ -4,7 +4,7 @@ description: 'Display events from the Juntavio city API as a block and a text fo
 package: Juntavio
 core_version_requirement: ^10.3 || ^11
 php: 8.1
-version: 0.1.0
+version: 1.0.0
 configure: juntavio_events.settings
 dependencies:
   - drupal:filter

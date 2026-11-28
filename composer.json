@@ -3,7 +3,7 @@
 	"description": "Display events from the Juntavio city API as a Drupal block and text format filter.",
 	"type": "drupal-module",
 	"license": "GPL-2.0-or-later",
-	"homepage": "https://github.com/Fabian-Kleine/juntavio-drupal-module",
+	"homepage": "https://github.com/F-E-Software/juntavio-drupal-module",
 	"require": {
 		"php": ">=8.1"
 	},
